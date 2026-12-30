@@ -60,7 +60,10 @@ if (ORIG) process.exit(0);
 // attiva le copie locali nell'index.html (una sola volta)
 const idx = path.join(WWW, 'index.html');
 let html = fs.readFileSync(idx, 'utf8');
-const FLAG = '<script>window.__NX_LOCAL_CARDS__=true</script>';
+// con le copie locali: l'elenco delle carte che stanno nell'APK (quelle aggiunte da un aggiornamento si prendono da internet)
+// e l'indirizzo del sito da cui l'app si aggiorna da sola
+const SITO = process.env.SITO_GIOCO || '';
+const FLAG = `<script>window.__NX_LOCAL_CARDS__=true;window.__NX_LOCAL_IDS__=${JSON.stringify(ids)}${SITO ? `;window.__NX_AGG_URL__=${JSON.stringify(SITO)}` : ''}</script>`;
 if (!html.includes('__NX_LOCAL_CARDS__=true')) {
   html = html.replace(/<head>/i, `<head>\n    ${FLAG}`);
   fs.writeFileSync(idx, html);

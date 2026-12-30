@@ -44,6 +44,13 @@ exit 0
 fi
 
 passo "Completa le immagini mancanti e attiva le copie dentro l'app"
+# l'app controlla qui se c'è una versione più recente e si aggiorna da sola (versione.json, index.html, ritagli.js)
+if [ -n "${GITHUB_REPOSITORY:-}" ]; then
+  SITO_GIOCO=$(gh api "repos/$GITHUB_REPOSITORY/pages" -q .html_url 2>/dev/null || true)
+  case "$SITO_GIOCO" in https://*) ;; *) SITO_GIOCO="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/" ;; esac
+  export SITO_GIOCO="${SITO_GIOCO%/}/"
+  echo "Aggiornamenti da $SITO_GIOCO"
+fi
 node scripts/scarica-carte.mjs
 
 passo "Crea il progetto Android"
