@@ -8,13 +8,16 @@ package it.liguorisoftworks.nexushat;
 // v0.9.3: lo zoom del testo della WebView resta al 100% anche se nelle impostazioni di Android il carattere è
 // più piccolo o più grande. Altrimenti i testi scritti dal gioco (ATK/DEF, tipo, effetto) cambiano dimensione
 // rispetto alla cornice delle carte, dove "ATK/" e "DEF/" sono parte dell'immagine.
+// v2.0.7: se Android chiude il gioco per liberare memoria, la schermata si riapre da sola invece di chiudere tutta l'app.
 
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 
 import androidx.core.graphics.Insets;
@@ -31,6 +34,8 @@ import java.util.Locale;
 public class MainActivity extends BridgeActivity {
 
     private float cutTop = 0f, cutBottom = 0f, cutLeft = 0f, cutRight = 0f;
+    // ultima volta che Android ha chiuso il gioco: se succede due volte in 20 secondi non si insiste
+    private static long chiusura = -60000L;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,6 +46,16 @@ public class MainActivity extends BridgeActivity {
                 WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(getWindow().getDecorView());
                 if (insets != null) readCutout(insets);
                 sendCutout();
+            }
+
+            @Override
+            public boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail detail) {
+                long ora = SystemClock.elapsedRealtime();
+                boolean insiste = ora - chiusura < 20000L;
+                chiusura = ora;
+                if (insiste) return false;
+                if (!isFinishing()) getWindow().getDecorView().post(MainActivity.this::recreate);
+                return true;
             }
         });
         super.onCreate(savedInstanceState);
