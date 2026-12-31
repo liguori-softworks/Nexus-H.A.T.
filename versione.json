@@ -1,11 +1,12 @@
 {
-  "versione": "2.0.0",
+  "versione": "2.0.4",
+  "nome": "2.0.0-hotfix 1",
   "index": {
-    "byte": 23035808,
-    "firma": "12f677bbfc4c885ea6fa93bcc0ceb10483583d9f8efbfeb38700d9e7270fd822"
+    "byte": 23032683,
+    "firma": "c846346d5d17cf938facaf802ad2b2e0e834be80d917925b6eaf59a12aa66995"
   },
   "ritagli": {
-    "byte": 19930478,
-    "firma": "5509db4483a5ae17559a59abdcf3b2169d86935c43ab1bc19d991cc61be70d49"
+    "byte": 20269659,
+    "firma": "4479307591609b65d14c4dab48fb78683794ae2486ca4b086d87af4ec433db38"
   }
 }
