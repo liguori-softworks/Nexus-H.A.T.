@@ -18,6 +18,7 @@ mkdir -p www/carte/hd resources scripts
 test -f index.html || { echo "Manca index.html: caricalo nel repository"; exit 1; }
 cp index.html www/index.html
 if [ -f ritagli.js ]; then cp ritagli.js www/ritagli.js; else echo "Manca ritagli.js: i soggetti delle Super e Secret Rare non resteranno fermi"; fi
+if [ -f overframe.js ]; then cp overframe.js www/overframe.js; else echo "::warning::Manca overframe.js: senza, niente carte Overframe e Champions Pack finché il file non è nel repository"; fi
 for f in icon.png icon-only.png icon-foreground.png icon-background.png splash.png splash-dark.png; do if [ -f "$f" ]; then cp "$f" resources/; fi; done
 cp scarica-carte.mjs migliora-artwork.py ingrandisci.onnx scripts/
 
@@ -44,7 +45,7 @@ exit 0
 fi
 
 passo "Completa le immagini mancanti e attiva le copie dentro l'app"
-# l'app controlla qui se c'è una versione più recente e si aggiorna da sola (versione.json, index.html, ritagli.js)
+# l'app controlla qui se c'è una versione più recente e si aggiorna da sola (versione.json, index.html, ritagli.js, overframe.js)
 if [ -n "${GITHUB_REPOSITORY:-}" ]; then
   SITO_GIOCO=$(gh api "repos/$GITHUB_REPOSITORY/pages" -q .html_url 2>/dev/null || true)
   case "$SITO_GIOCO" in https://*) ;; *) SITO_GIOCO="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/" ;; esac

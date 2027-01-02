@@ -1,8 +1,8 @@
-// Versione 2.0.2: quando questa riga cambia, il browser riscarica subito anche ritagli.js
+// Versione 2.0.3: quando questa riga cambia, il browser riscarica subito anche ritagli.js e overframe.js
 // Nexus H.A.T. da browser: conserva il gioco e le immagini già viste, così si apre subito e funziona anche offline.
 // Gli aggiornamenti si scaricano in sottofondo, solo se il file è cambiato, e valgono dall'apertura successiva.
 const GIOCO = 'nexus-hat-gioco', CARTE = 'nexus-hat-carte';
-const CASA = self.registration.scope, ALTRI = ['ritagli.js', 'manifest.webmanifest', 'icon.png'];
+const CASA = self.registration.scope, ALTRI = ['ritagli.js', 'overframe.js', 'manifest.webmanifest', 'icon.png'];
 const firma = (r) => (r?.headers.get('etag') || '').replace(/^W\//, '');
 async function scarica(c, url) {
   const r = await fetch(url, { cache: 'no-cache' });
