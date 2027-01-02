@@ -1,9 +1,9 @@
 {
-  "versione": "2.0.10",
-  "nome": "2.0.3",
+  "versione": "2.0.12",
+  "nome": "2.0.4",
   "index": {
-    "byte": 23404650,
-    "firma": "6f7bb6cfacc87b06e6c7fe07e526c256ae7373f2c0a587ddf7e1378694c66759"
+    "byte": 23407299,
+    "firma": "6f0c87f6d568c5ae0307bd7fc834570128d65f77fae33c35316461d665065523"
   },
   "ritagli": {
     "byte": 21099355,
