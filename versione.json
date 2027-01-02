@@ -1,12 +1,16 @@
 {
-  "versione": "2.0.9",
-  "nome": "2.0.2",
+  "versione": "2.0.10",
+  "nome": "2.0.3",
   "index": {
-    "byte": 23357382,
-    "firma": "48f663d1fadacfe13499175b6a253dd228e3d418f3ec56ff469ff12affa59751"
+    "byte": 23404650,
+    "firma": "6f7bb6cfacc87b06e6c7fe07e526c256ae7373f2c0a587ddf7e1378694c66759"
   },
   "ritagli": {
     "byte": 21099355,
     "firma": "a1d37d8a5a3fddacdcca16829f7506b724e8a61898673765913031e5ce09beba"
+  },
+  "overframe": {
+    "byte": 14666933,
+    "firma": "1a72ce79bdf1101fa33f5b31fd6210fc413275143585785ebd8c29e7f147bc29"
   }
 }
